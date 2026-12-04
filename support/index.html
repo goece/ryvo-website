@@ -57,6 +57,7 @@ a{color:var(--cyan);text-underline-offset:3px}
 .hin{padding-top:72px;padding-bottom:96px}
 .hlogo{width:112px;height:112px;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 20px 60px -8px rgba(154,92,255,.7);margin-bottom:28px}
 .hero h1{font-size:clamp(42px,8.5vw,88px);line-height:.98;margin:0 0 22px;font-weight:900;font-style:italic;letter-spacing:-.02em;max-width:12ch;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.hero h1{margin-bottom:34px}
 .lead{font-size:clamp(17px,2.2vw,20px);color:#d6d3ee;max-width:34em;margin:0 0 32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .store{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;border-radius:14px;padding:10px 20px 10px 16px;font-weight:700;font-size:19px;line-height:1.05;cursor:default;opacity:.95}
@@ -230,9 +231,44 @@ th{color:var(--muted);font-weight:700;background:rgba(255,255,255,.03)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ---- Neu 04.12.: Kopfbereich mit Handy, Looks, Neon ---- */
+.hero .glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+.hero .g1{width:520px;height:520px;left:-160px;top:10%;background:#21e9ff;opacity:.22}
+.hero .g2{width:620px;height:620px;right:-200px;bottom:-120px;background:#ff3dc0;opacity:.28}
+.hin{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero h1{max-width:none;font-size:clamp(54px,9vw,104px);line-height:.92;letter-spacing:-.035em}
+.hero h1 .grad{background:linear-gradient(100deg,#21e9ff,#9a5cff 45%,#ff3dc0 80%,#ff8a2a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 28px rgba(154,92,255,.55))}
+.hphone{display:flex;justify-content:center;perspective:1400px}
+.phone{position:relative;border-radius:46px;padding:9px;background:linear-gradient(145deg,#3a3550,#0b0a16 40%,#26223a);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 90px -20px rgba(0,0,0,.8),0 0 60px -10px var(--c,rgba(154,92,255,.7))}
+.phone img{border-radius:38px;width:100%;height:auto}
+.phone.big{width:min(330px,80vw);transform:rotateY(-14deg) rotateX(4deg) rotateZ(2deg);animation:float 7s ease-in-out infinite alternate;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 50px 120px -20px rgba(0,0,0,.85),0 0 90px -6px rgba(255,61,192,.55),-30px 0 90px -30px rgba(33,233,255,.6)}
+@keyframes float{to{transform:rotateY(-8deg) rotateX(2deg) rotateZ(0deg) translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.phone.big{animation:none}}
+.ghost.neon{border:1.5px solid transparent;background:linear-gradient(#140f2e,#140f2e) padding-box,linear-gradient(100deg,#21e9ff,#9a5cff,#ff3dc0) border-box;box-shadow:0 0 26px -6px rgba(154,92,255,.8)}
+.ghost.neon:hover{box-shadow:0 0 36px -4px rgba(255,61,192,.9)}
+@media (max-width:860px){.hin{grid-template-columns:1fr;gap:48px;padding-top:40px}.hphone{order:2}.phone.big{width:min(290px,74vw);transform:rotateZ(-3deg)}@keyframes float{to{transform:rotateZ(-1deg) translateY(-10px)}}}
+.looks{background:radial-gradient(60% 50% at 50% 60%,rgba(154,92,255,.16),transparent 70%)}
+.lookrow{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.look{margin:0;text-align:center}
+.look .phone{border-radius:34px;padding:7px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.look .phone img{border-radius:28px}
+.look:hover .phone{transform:translateY(-8px) scale(1.02);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 40px 90px -20px rgba(0,0,0,.8),0 0 80px -4px var(--c)}
+.look figcaption{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px}
+.look b{font-size:20px;font-weight:900;font-style:italic;letter-spacing:.04em;text-transform:uppercase;color:var(--c);text-shadow:0 0 18px var(--c)}
+.tag{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff}
+.tag.pro{background:linear-gradient(100deg,#ffd36b,#ff8a2a);color:#1a0d00}
+@media (max-width:860px){.lookrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:10px 20px 24px;scrollbar-width:none}.lookrow::-webkit-scrollbar{display:none}.look{flex:0 0 58%;scroll-snap-align:center}}
+.tgrid{grid-template-columns:repeat(3,1fr)}
+.tcard{text-align:center}.tcard .tic{width:56px;height:56px;border-radius:18px}
+@media (max-width:600px){.tgrid{grid-template-columns:1fr 1fr 1fr;gap:10px}.tcard{padding:16px 10px}.tcard h4{font-size:14px}.tcard p{font-size:12.5px}.tcard .tic{width:44px;height:44px}}
+.store{box-shadow:0 0 30px -8px rgba(255,255,255,.5)}
+.hin{width:100%}
+@media (max-width:860px){.look{flex-basis:40%}}
+@media (max-width:520px){.look{flex-basis:62%}}
 </style></head>
 <body class=""><a class="skip" href="#inhalt">Zum Inhalt</a>
-<header class="top"><div class="wrap bar"><a class="brand" href="/ryvo-website/"><img src="/ryvo-website/icon.png" alt="" width="30" height="30"><span>RYVO</span></a><nav><a href="/ryvo-website/#funktionen">Funktionen</a><a href="/ryvo-website/#pro">Pro</a><a href="/ryvo-website/datenschutz/">Datenschutz</a><a href="/ryvo-website/support/" aria-current=page>Support</a></nav></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="/ryvo-website/"><img src="/ryvo-website/icon.png" alt="" width="30" height="30"><span>RYVO</span></a><nav><a href="/ryvo-website/#looks">Looks</a><a href="/ryvo-website/#pro">Pro</a><a href="/ryvo-website/datenschutz/">Datenschutz</a><a href="/ryvo-website/support/" aria-current=page>Support</a></nav></div></header>
 <main id="inhalt"><section class="phead"><div class="wrap"><span class="tic big"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 18h.01"/></svg></span><h1>Support & Hilfe</h1><p class="sub">Fragen, Fehler oder Ideen? Wir helfen dir weiter.</p></div></section>
 <div class="wrap narrow"><a class="contact reveal" href="mailto:joinryvo.app@outlook.com"><span class="tic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg></span><div><b>Schreib uns</b><span>joinryvo.app@outlook.com</span><small>Antwort in der Regel innerhalb von 1–2 Tagen</small></div><svg class="ic go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <h2 class="h3">Häufige Fragen</h2><details class="faq reveal"><summary>Wie lösche ich mein Konto?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>In der App unter <b>Profil → Einstellungen → Konto → Konto löschen</b>. Dabei werden dein Profil, deine Touren, Bilder und Chats gelöscht.</p></details><details class="faq reveal"><summary>Wie kündige ich RYVO Pro?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Das Abo läuft über deine Apple-ID. Kündigen kannst du in der App unter <b>Einstellungen → RYVO Pro → Abo verwalten</b> oder am iPhone unter <b>Einstellungen → dein Name → Abonnements</b>. Wichtig: Das Löschen des Kontos beendet das Abo nicht automatisch.</p></details><details class="faq reveal"><summary>Meine Tour wurde nicht aufgezeichnet.<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Erlaube RYVO den Standort <b>„Immer“</b> (iPhone-Einstellungen → RYVO → Standort), damit die Aufzeichnung bei gesperrtem Display weiterläuft. Touren ohne Netz werden auf dem iPhone gespeichert und automatisch hochgeladen, sobald du wieder online bist.</p></details><details class="faq reveal"><summary>Wie melde oder blockiere ich jemanden?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Öffne im Profil, Chat oder Beitrag das Menü und wähle <b>Melden</b> oder <b>Blockieren</b>. Meldungen prüfen wir in der Regel innerhalb von 24 Stunden.</p></details><details class="faq reveal"><summary>Ich bekomme keine Mitteilungen.<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Prüfe am iPhone unter <b>Einstellungen → RYVO → Mitteilungen</b>, ob sie erlaubt sind, und in der App unter <b>Einstellungen → Mitteilungen</b>.</p></details><details class="faq reveal"><summary>Wie trete ich einer Gruppenfahrt bei?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Lass dir den Code sagen oder scanne den QR-Code vom Handy des Gründers. Du kannst auch Gruppen in deiner Nähe sehen und direkt beitreten.</p></details><details class="faq reveal"><summary>Kostet RYVO etwas?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nein, RYVO ist kostenlos. Mit <b>RYVO Pro</b> bekommst du zusätzliche Looks, Analysen, 3D-Replay und mehr.</p></details>
